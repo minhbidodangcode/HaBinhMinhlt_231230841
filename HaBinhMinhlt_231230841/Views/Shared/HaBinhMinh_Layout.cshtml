@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - HaBinhMinhlt_231230841</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/tvc-font.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tvc-style.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" asp-append-version="true" />
+    
+</head>
+<body>
+    <partial name="HaBinhMinh_Header"/>
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+    <partial name="HaBinhMinh_Footer" />
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/popper.min.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <script>
+        $(document).ready(function () {
+			$('.collapse  ul').html('');
+             let item = `<a class="navbar-brand" href="~/Home/Index" data-id="0">Hà Bình Minh</a>`;
+             $.ajax({
+                 url: '/Home/LoadLoaiHang',
+                 dataType: 'Json',
+                 success: function (data) {
+                     console.log(data);
+                     data.forEach(v => {
+                         item += `<li class="nav-item">
+                                     <a class="nav-link" href="#" data-id=${v.categoryId}>${v.categoryName}</a>
+                                 </li>`;
+                     });
+                     $('.collapse ul').html(item);
+                     }
+			 })
+		});
+    </script>
+
+    <script>
+             $(document).ready(function () {
+            $('.container .row').html('');
+            let itemBox = ``;
+            let categorys = [];
+
+            $.ajax({
+                url: '/Home/LoadSanPhamByGia',
+                dataType: 'Json',
+                success: function (res) {
+                    console.log(res);
+                    categorys = res;
+
+                    categorys.forEach(e => {
+                        itemBox += `<div class="col-12 col-sm-6 col-md-4 my-2 my-md-0">
+                                        <div class="item">
+                                            <div class="img">
+                                                <img src="${e.productImage}" alt="1" class="w-100" />
+                                            </div>
+                                            <div class="item-content flex-column">
+                                                <h4 class="text-center pt-2">
+                                                    <a href="#" class="d-block text-white">
+                                                        ${e.productName}
+                                                    </a>
+                                                </h4>
+                                                <div class="text-yellow d-flex justify-content-between px-3 pb-2 w-100">
+                                                    <span>${e.productPrice}</span>
+                                                    <span>Xuất bản: 2016</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>`;
+                    });
+
+                    $('.container .row').html(itemBox);
+                }
+            });
+        });
+    </script>
+
+    <script>
+        $(document).on('click', '.collapse ul li a', function (e) {
+			e.preventDefault();
+			let categoryId = $(this).attr('data-id');
+			let data = categorys.filter(x => x.categoryId == categoryId);
+            if (categoryId == "0") {
+                data = categorys;
+			}
+			$('.container .row').html('');
+			let itemBox = ``;
+            categorys.forEach(e => {
+                itemBox += `<div class="col-12 col-sm-6 col-md-4 my-2 my-md-0">
+                                <div class="item ">
+                                    <div class="img">
+                                        <img src="${e.productImage}" alt="1" class="w-100" />
+                                    </div>
+                                    <div class="item-content flex-column ">
+                                        <h4 class="text-center pt-2">
+                                            <a href="#" class="d-block text-white">
+                                                ${e.productName}
+                                            </a>
+                                        </h4>
+                                        <div class="text-yellow d-flex justify-content-between px-3 pb-2 w-100">
+                                            <span>${e.productPrice}</span>
+                                            <span>Xuất bản: 2016</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>`;
+			});
+			$('.container .row').html(itemBox);
+		}
+    </script>
+</body>
+</html>
